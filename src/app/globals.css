@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #1d1d1f;
+  --surface: rgba(255, 255, 255, 0.65);
+  --surface-border: rgba(0, 0, 0, 0.08);
+  /* 作業 = トマト色 */
+  --work: #e85d4c;
+  --work-light: #ff7b6b;
+  /* 休憩 = ミント */
+  --break: #34c759;
+  --break-light: #5dd879;
+  /* アクセント */
+  --accent: #6366f1;
+  --accent-pink: #ec4899;
+  --accent-amber: #f59e0b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #f5f5f7;
+    --surface: rgba(30, 30, 35, 0.7);
+    --surface-border: rgba(255, 255, 255, 0.1);
+    --work: #f87171;
+    --work-light: #fca5a5;
+    --break: #4ade80;
+    --break-light: #86efac;
+  }
+}
+
+body {
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* カラフルな背景グラデーション */
+.apple-bg {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #fef3f2 0%,
+    #fff7ed 25%,
+    #f0fdf4 50%,
+    #eff6ff 75%,
+    #f5f3ff 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  .apple-bg {
+    background: linear-gradient(
+      135deg,
+      #1c1917 0%,
+      #1e1b4b 30%,
+      #134e4a 55%,
+      #0f172a 80%,
+      #1e1b4b 100%
+    );
+  }
+}
+
+/* Glass effect - more transparency like Apple */
+.glass {
+  background: var(--surface);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
+/* Progress ring */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.35s linear;
+}
